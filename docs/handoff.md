@@ -1,4 +1,4 @@
-# 引き継ぎメモ（2026/11/27 時点）
+# 引き継ぎメモ（2026/11/27 時点、2回目のセッションで更新）
 
 ## 研究の概要
 
@@ -46,6 +46,10 @@
 - [x] 評価指標の実装（`src/metrics.py`）：マクロF1、重大型の再現率、見逃し率、確認負担、ブートストラップ信頼区間、マクネマー検定
 - [x] BERT学習スクリプト（`src/train_bert.py`）：交差エントロピー／クラス重み付き／Focal Loss。小さなダミーモデルで最後まで動くことを確認済み。transformers 5系で `warmup_ratio` が使えない問題は対応済み
 - [x] Colab用ノートブック、ドキュメント類
+- [x] 新しい環境でデータを取り直し、前処理・推計死亡率・EDAの結果が前回と完全に一致することを確認（2回目のセッション）。クラウド環境「NLP_inIPUT」で厚労省・JNIOSHのサイトに接続できる
+- [x] モデル比較図 `results/figures/fig7_model_comparison.png`（`src/plot_results.py`。`results/bert_*.json` が増えれば実行し直すだけで図に加わる）
+- [x] 中間発表の構成案・原稿の下書き・想定質問：`docs/midterm_presentation.md`
+- [x] Colab の切断対策：`train_bert.py --resume`（途中のチェックポイントから再開）、学習後に途中のチェックポイントを自動で削除。ノートブックは outputs/ と前処理済みデータを Google ドライブに保存するように変更。小さなダミーモデルで「1エポックで止める → --resume で2エポック目から再開」を確認済み
 - [x] ベースラインの結果（`results/baselines_table.md`、`results/baselines_metrics.json`）と誤り分析（`results/top_confusions_tfidf_lr_bal_test.md`、`results/figures/confusion_tfidf_lr_bal_test.png`）
 
 ### ベースラインの結果（主テスト 2016〜2017年、61,044件）
@@ -77,10 +81,11 @@
 
 ### 12/4 までと当日
 1. `results/baselines_table.md` と取り違えの表を見て、中間発表に載せる例を選ぶ（実例の文章は `outputs/error_examples_*.csv`、公開しない）
-2. Colabで `notebooks/colab_train_bert.ipynb` を動かす。まず動作確認（modernbert-ja-30m、5%）、次に ModernBERT-ja-130m の交差エントロピー版
+2. Colabで `notebooks/colab_train_bert.ipynb` を動かす。まず動作確認（modernbert-ja-30m、5%）、次に ModernBERT-ja-130m の交差エントロピー版。終わったら `results/bert_*.json` をリポジトリに入れ、`python src/plot_results.py` で比較図を更新
+4. 中間発表の資料を `docs/midterm_presentation.md` の構成で作る（テンプレートの案内が来たら流し込む）。事前提出の締切を確認
 3. 安全衛生用語集・「労働災害分類の手引き」で、激突され／飛来・落下の正式な定義を確認する（`docs/accident_type_definitions.md` の「原典未確認」部分）
 
-### 12/11 中間発表（2分）の構成案
+### 12/11 中間発表（2分）の構成案（詳しくは `docs/midterm_presentation.md`）
 1. 課題：報告書は大量で、分類は人手頼み。よく起きる事故と命に関わる事故は違う（fig2, fig3）
 2. AIが必要な理由：キーワードルールの正解率は約5割。「転倒と書いてあるのに墜落」「落ちたのは物」の例
 3. 手法と評価：時間で分けたテスト、マクロF1・重大型の再現率・見逃し率

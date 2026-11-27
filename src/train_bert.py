@@ -10,6 +10,7 @@
   python src/train_bert.py --model sbintuitions/modernbert-ja-130m --loss focal --gamma 2 --run_name mbert130m_focal
   # 比較：東北大BERT v3（pip install fugashi unidic-lite が必要）
   python src/train_bert.py --model tohoku-nlp/bert-base-japanese-v3 --run_name tohoku_v3_ce
+  # Colab が途中で切れたとき：同じコマンドに --resume を付けて実行し直すと、最後のチェックポイントから続ける
 
 出力
   results/bert_<run_name>.json   評価指標（集計値のみ、公開可）
@@ -17,6 +18,7 @@
 """
 import argparse
 import json
+import shutil
 import time
 
 import numpy as np
@@ -51,6 +53,10 @@ def parse():
     p.add_argument("--eval_limit", type=int, default=0, help="評価データの上限件数（0=全件、試行用）")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--no_fp16", action="store_true")
+    p.add_argument("--resume", action="store_true",
+                   help="outputs/<run_name>/ckpt に途中のチェックポイントがあれば、そこから学習を再開する（Colab の切断対策）")
+    p.add_argument("--keep_ckpt", action="store_true",
+                   help="学習後も途中のチェックポイント（数GB）を残す。既定では評価と保存が済んだら消す")
     return p.parse_args()
 
 
@@ -155,8 +161,12 @@ def main():
         data_collator=DataCollatorWithPadding(tok), compute_metrics=compute_metrics,
         loss_type=a.loss, class_weights=weights if a.loss != "ce" else None, gamma=a.gamma,
     )
+    ckpt_dir = out_dir / "ckpt"
+    resume = a.resume and ckpt_dir.exists() and any(ckpt_dir.glob("checkpoint-*"))
+    if resume:
+        print("resume from", sorted(ckpt_dir.glob("checkpoint-*"))[-1].name)
     t0 = time.time()
-    trainer.train()
+    trainer.train(resume_from_checkpoint=True if resume else None)
     train_sec = time.time() - t0
 
     severe = load_severe()
@@ -183,6 +193,8 @@ def main():
     (RESULTS / f"bert_{a.run_name}.json").write_text(json.dumps(result, ensure_ascii=False, indent=2))
     trainer.save_model(str(out_dir / "best"))
     tok.save_pretrained(str(out_dir / "best"))
+    if not a.keep_ckpt:
+        shutil.rmtree(ckpt_dir, ignore_errors=True)  # 最良モデルは best/ に保存済み。Google ドライブの容量を空ける
 
 
 if __name__ == "__main__":

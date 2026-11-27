@@ -23,7 +23,9 @@ src/
   rules.py       キーワードルール（比較用）
   baselines.py   ベースライン（多数派、ルール、TF-IDF、表データのLightGBM）
   metrics.py     評価指標（マクロF1、重大型の再現率、見逃し率、確認負担、信頼区間、検定）
-  train_bert.py  BERT系モデルのファインチューニング（Colab用）
+  train_bert.py  BERT系モデルのファインチューニング（Colab用、--resume で途中から再開）
+  error_analysis.py  取り違えの集計と混同行列
+  plot_results.py    モデルの比較図（発表用）
 notebooks/
   colab_train_bert.ipynb  Colab で BERT を学習する手順
 docs/
@@ -31,6 +33,7 @@ docs/
   data_dictionary.md           前処理後の列と分割
   accident_type_definitions.md 事故の型の定義
   evaluation_plan.md           評価方法
+  midterm_presentation.md      中間発表の構成案
   progress_and_next.md         進捗と次にやること
 results/   集計値と図（公開してよいもの）
 data/      元データ・加工データ（.gitignore で除外、公開しない）
