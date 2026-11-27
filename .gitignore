@@ -1,0 +1,17 @@
+# 元データと加工データ（利用条件の確認が取れるまで公開しない）
+data/
+outputs/
+
+# 個人情報・授業資料を含む文書
+*.docx
+*.pdf
+*.pptx
+*.xlsx
+*.xls
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+results/bert_smoke*.json
