@@ -81,7 +81,9 @@
 | 重大災害テスト 見逃し率 | **2.9%** | 4.7% |
 | 確認負担（重大型90%） | 43.6% | 45.9% |
 
-- 検証マクロF1 0.676。結果のJSON（`results/bert_mbert130m_ce_s42.json`）はColabのドライブ（`MyDrive/NLP_inIPUT/results/`）にあり、まだリポジトリに入っていない。入れたら `python src/plot_results.py` で比較図を更新し、95%信頼区間を確認。マクネマー検定は `outputs/mbert130m_ce_s42/preds_test.csv.gz`（ドライブ）と `outputs/preds_test.csv.gz` の比較が必要。
+- 検証マクロF1 0.676。結果は `results/bert_mbert130m_ce_s42.json`、比較図 `results/figures/fig7_model_comparison.png` に反映済み。
+- テストのマクロF1の95%信頼区間：BERT 0.649–0.691、TF-IDF（重み）0.617–0.656 → **一部重なる**ので、差の確認にはマクネマー検定が必要（`outputs/mbert130m_ce_s42/preds_test.csv.gz`〔ドライブ〕と `outputs/preds_test.csv.gz` の予測を同じ行で比べる）。
+- 型別の再現率（BERT vs TF-IDF重み）：件数の多い型は上がった（墜落・転落 0.82→0.88、はさまれ 0.82→0.89、転倒 0.82→0.88）が、件数の少ない重大型は下がったものがある（爆発 0.51→0.41、感電 0.83→0.73、破裂 0.46→0.38、火災 0.25→0.21）。おぼれは 0.28→0.39。交通事故（その他）はどちらもほぼ0。→ BERTにクラス重みを入れれば改善が見込める（次の実験の根拠）。
 - 読み取り：全体の精度と死亡事故での見逃しは改善。重大型の再現率は横ばい → 件数の少ない重大型の取りこぼしが課題。次は weighted_ce / focal。
 - 注意：ノートブックで「すべて実行」したため、クラス重み付き・Focal・東北大BERTのセルが途中で止められている（KeyboardInterrupt）。続きは `--resume` で再開できる。
 

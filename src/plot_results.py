@@ -23,6 +23,14 @@ BASELINES = {
     "tfidf_lr_bal": "TF-IDF＋ロジスティック回帰（クラス重み）",
 }
 MUTED = "#b8c4d6"   # 主役以外の棒（主役は BLUE）
+MODEL_NAMES = {"sbintuitions/modernbert-ja-130m": "ModernBERT-ja-130m", "tohoku-nlp/bert-base-japanese-v3": "東北大BERT v3"}
+LOSS_NAMES = {"ce": "交差エントロピー", "weighted_ce": "クラス重み", "focal": "Focal Loss"}
+
+
+def bert_label(r):
+    a = r.get("args", {})
+    name = MODEL_NAMES.get(a.get("model"), a.get("model", r["run_name"]))
+    return f"{name}（{LOSS_NAMES.get(a.get('loss'), a.get('loss'))}・seed {a.get('seed')}）"
 
 
 def load_rows():
@@ -32,7 +40,7 @@ def load_rows():
         r = json.loads(f.read_text())
         if r.get("args", {}).get("sample_frac", 1.0) < 1 or r.get("args", {}).get("eval_limit", 0):
             continue  # 動作確認用の小さい実行は載せない
-        rows.append((r["run_name"], {s: r[s] for s in ["test", "fatal_test"]}))
+        rows.append((bert_label(r), {s: r[s] for s in ["test", "fatal_test"]}))
     return rows
 
 

@@ -1,0 +1,408 @@
+{
+  "run_name": "mbert130m_ce_s42",
+  "args": {
+    "model": "sbintuitions/modernbert-ja-130m",
+    "run_name": "mbert130m_ce_s42",
+    "max_len": 192,
+    "epochs": 2,
+    "lr": 3e-05,
+    "batch": 32,
+    "grad_accum": 1,
+    "warmup_ratio": 0.06,
+    "weight_decay": 0.01,
+    "loss": "ce",
+    "weight_power": 0.5,
+    "gamma": 2.0,
+    "sample_frac": 1.0,
+    "eval_limit": 0,
+    "seed": 42,
+    "no_fp16": false,
+    "resume": true,
+    "keep_ckpt": false
+  },
+  "train_size": 279347,
+  "train_time_sec": 3422.2,
+  "gpu": "Tesla T4",
+  "valid": {
+    "n": 29503,
+    "accuracy": 0.8386,
+    "macro_f1": 0.676,
+    "severe_macro_recall": 0.5922,
+    "severe_detect_recall": 0.9021,
+    "severe_miss_rate": 0.0979,
+    "per_class": {
+      "墜落、転落": {
+        "precision": 0.8702,
+        "recall": 0.8923,
+        "f1": 0.8811,
+        "support": 5040
+      },
+      "転倒": {
+        "precision": 0.8648,
+        "recall": 0.8661,
+        "f1": 0.8655,
+        "support": 6671
+      },
+      "激突": {
+        "precision": 0.6664,
+        "recall": 0.5412,
+        "f1": 0.5973,
+        "support": 1421
+      },
+      "飛来、落下": {
+        "precision": 0.7812,
+        "recall": 0.767,
+        "f1": 0.774,
+        "support": 1648
+      },
+      "崩壊、倒壊": {
+        "precision": 0.5742,
+        "recall": 0.642,
+        "f1": 0.6062,
+        "support": 609
+      },
+      "激突され": {
+        "precision": 0.6164,
+        "recall": 0.512,
+        "f1": 0.5594,
+        "support": 1334
+      },
+      "はさまれ、巻き込まれ": {
+        "precision": 0.8502,
+        "recall": 0.8923,
+        "f1": 0.8708,
+        "support": 3790
+      },
+      "切れ、こすれ": {
+        "precision": 0.8875,
+        "recall": 0.881,
+        "f1": 0.8843,
+        "support": 2168
+      },
+      "踏み抜き": {
+        "precision": 0.6875,
+        "recall": 0.3929,
+        "f1": 0.5,
+        "support": 56
+      },
+      "おぼれ": {
+        "precision": 0.75,
+        "recall": 0.3333,
+        "f1": 0.4615,
+        "support": 9
+      },
+      "高温・低温の物との接触": {
+        "precision": 0.886,
+        "recall": 0.9136,
+        "f1": 0.8996,
+        "support": 706
+      },
+      "有害物等との接触": {
+        "precision": 0.8319,
+        "recall": 0.7279,
+        "f1": 0.7765,
+        "support": 136
+      },
+      "感電": {
+        "precision": 0.963,
+        "recall": 0.8667,
+        "f1": 0.9123,
+        "support": 30
+      },
+      "爆発": {
+        "precision": 0.75,
+        "recall": 0.6,
+        "f1": 0.6667,
+        "support": 20
+      },
+      "破裂": {
+        "precision": 0.6667,
+        "recall": 0.6,
+        "f1": 0.6316,
+        "support": 10
+      },
+      "火災": {
+        "precision": 0.3333,
+        "recall": 0.1111,
+        "f1": 0.1667,
+        "support": 27
+      },
+      "交通事故（道路）": {
+        "precision": 0.9084,
+        "recall": 0.9286,
+        "f1": 0.9184,
+        "support": 2060
+      },
+      "交通事故（その他）": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 23
+      },
+      "動作の反動、無理な動作": {
+        "precision": 0.8542,
+        "recall": 0.8916,
+        "f1": 0.8725,
+        "support": 3745
+      }
+    },
+    "review_burden": {
+      "target_recall": 0.9,
+      "flag_fraction": 0.4458,
+      "threshold": 0.4923
+    },
+    "sec_per_1000_reports": 1.872
+  },
+  "test": {
+    "n": 61044,
+    "accuracy": 0.8387,
+    "macro_f1": 0.6726,
+    "severe_macro_recall": 0.5715,
+    "severe_detect_recall": 0.8936,
+    "severe_miss_rate": 0.1064,
+    "per_class": {
+      "墜落、転落": {
+        "precision": 0.8705,
+        "recall": 0.8768,
+        "f1": 0.8737,
+        "support": 10418
+      },
+      "転倒": {
+        "precision": 0.8512,
+        "recall": 0.8815,
+        "f1": 0.8661,
+        "support": 14074
+      },
+      "激突": {
+        "precision": 0.6893,
+        "recall": 0.5115,
+        "f1": 0.5872,
+        "support": 3261
+      },
+      "飛来、落下": {
+        "precision": 0.7843,
+        "recall": 0.7647,
+        "f1": 0.7743,
+        "support": 3395
+      },
+      "崩壊、倒壊": {
+        "precision": 0.5693,
+        "recall": 0.6411,
+        "f1": 0.6031,
+        "support": 1198
+      },
+      "激突され": {
+        "precision": 0.6233,
+        "recall": 0.5479,
+        "f1": 0.5832,
+        "support": 2703
+      },
+      "はさまれ、巻き込まれ": {
+        "precision": 0.855,
+        "recall": 0.8907,
+        "f1": 0.8725,
+        "support": 7459
+      },
+      "切れ、こすれ": {
+        "precision": 0.8843,
+        "recall": 0.8991,
+        "f1": 0.8916,
+        "support": 4181
+      },
+      "踏み抜き": {
+        "precision": 0.6931,
+        "recall": 0.5263,
+        "f1": 0.5983,
+        "support": 133
+      },
+      "おぼれ": {
+        "precision": 0.7,
+        "recall": 0.3889,
+        "f1": 0.5,
+        "support": 18
+      },
+      "高温・低温の物との接触": {
+        "precision": 0.8949,
+        "recall": 0.919,
+        "f1": 0.9068,
+        "support": 1519
+      },
+      "有害物等との接触": {
+        "precision": 0.8612,
+        "recall": 0.7987,
+        "f1": 0.8288,
+        "support": 303
+      },
+      "感電": {
+        "precision": 0.8333,
+        "recall": 0.7317,
+        "f1": 0.7792,
+        "support": 41
+      },
+      "爆発": {
+        "precision": 0.6538,
+        "recall": 0.4146,
+        "f1": 0.5075,
+        "support": 41
+      },
+      "破裂": {
+        "precision": 0.625,
+        "recall": 0.3846,
+        "f1": 0.4762,
+        "support": 26
+      },
+      "火災": {
+        "precision": 0.3158,
+        "recall": 0.2143,
+        "f1": 0.2553,
+        "support": 28
+      },
+      "交通事故（道路）": {
+        "precision": 0.9148,
+        "recall": 0.9192,
+        "f1": 0.917,
+        "support": 3983
+      },
+      "交通事故（その他）": {
+        "precision": 0.25,
+        "recall": 0.05,
+        "f1": 0.0833,
+        "support": 40
+      },
+      "動作の反動、無理な動作": {
+        "precision": 0.8649,
+        "recall": 0.8878,
+        "f1": 0.8762,
+        "support": 8223
+      }
+    },
+    "review_burden": {
+      "target_recall": 0.9,
+      "flag_fraction": 0.4363,
+      "threshold": 0.4628
+    },
+    "sec_per_1000_reports": 2.074,
+    "macro_f1_ci95": [
+      0.649,
+      0.6911
+    ]
+  },
+  "fatal_test": {
+    "n": 5263,
+    "accuracy": 0.8372,
+    "macro_f1": 0.7442,
+    "severe_macro_recall": 0.7437,
+    "severe_detect_recall": 0.9715,
+    "severe_miss_rate": 0.0285,
+    "per_class": {
+      "墜落、転落": {
+        "precision": 0.8593,
+        "recall": 0.9327,
+        "f1": 0.8945,
+        "support": 1500
+      },
+      "転倒": {
+        "precision": 0.732,
+        "recall": 0.7208,
+        "f1": 0.7263,
+        "support": 197
+      },
+      "激突": {
+        "precision": 0.9,
+        "recall": 0.2432,
+        "f1": 0.383,
+        "support": 37
+      },
+      "飛来、落下": {
+        "precision": 0.848,
+        "recall": 0.6997,
+        "f1": 0.7667,
+        "support": 303
+      },
+      "崩壊、倒壊": {
+        "precision": 0.7236,
+        "recall": 0.797,
+        "f1": 0.7585,
+        "support": 335
+      },
+      "激突され": {
+        "precision": 0.681,
+        "recall": 0.5683,
+        "f1": 0.6196,
+        "support": 417
+      },
+      "はさまれ、巻き込まれ": {
+        "precision": 0.8387,
+        "recall": 0.8718,
+        "f1": 0.8549,
+        "support": 811
+      },
+      "切れ、こすれ": {
+        "precision": 0.9091,
+        "recall": 0.6897,
+        "f1": 0.7843,
+        "support": 29
+      },
+      "おぼれ": {
+        "precision": 0.7244,
+        "recall": 0.7019,
+        "f1": 0.7129,
+        "support": 161
+      },
+      "高温・低温の物との接触": {
+        "precision": 0.793,
+        "recall": 0.8491,
+        "f1": 0.82,
+        "support": 212
+      },
+      "有害物等との接触": {
+        "precision": 0.7429,
+        "recall": 0.619,
+        "f1": 0.6753,
+        "support": 84
+      },
+      "感電": {
+        "precision": 0.98,
+        "recall": 0.8305,
+        "f1": 0.8991,
+        "support": 59
+      },
+      "爆発": {
+        "precision": 1.0,
+        "recall": 0.8857,
+        "f1": 0.9394,
+        "support": 35
+      },
+      "破裂": {
+        "precision": 0.625,
+        "recall": 0.625,
+        "f1": 0.625,
+        "support": 8
+      },
+      "火災": {
+        "precision": 0.8214,
+        "recall": 0.7931,
+        "f1": 0.807,
+        "support": 29
+      },
+      "交通事故（道路）": {
+        "precision": 0.9442,
+        "recall": 0.9358,
+        "f1": 0.94,
+        "support": 1013
+      },
+      "交通事故（その他）": {
+        "precision": 0.5714,
+        "recall": 0.3636,
+        "f1": 0.4444,
+        "support": 33
+      }
+    },
+    "review_burden": {
+      "target_recall": 0.9,
+      "flag_fraction": 0.7824,
+      "threshold": 0.825
+    },
+    "sec_per_1000_reports": 2.27
+  }
+}
