@@ -89,8 +89,9 @@ const T = (s, text, o) => s.addText(text, Object.assign({ margin: 0, isTextBox: 
   T(s, "中間発表資料", { x: 11.35, y: 0.35, w: 1.6, h: 0.45, fontSize: 12, bold: true, color: K.ink, align: "center", valign: "middle" });
   T(s, [{ text: "BERTを用いた労働災害報告文の", options: { breakLine: true } }, { text: "事故の型分類と重大災害の見逃し低減" }], { x: 0.8, y: 1.9, w: 11.5, h: 1.5, fontSize: 32, bold: true, color: K.ink, valign: "bottom" });
   s.addShape(p.shapes.LINE, { x: 0.8, y: 3.55, w: 8.6, h: 0, line: { color: K.navy, width: 3 }, objectName: "cover rule" });
-  T(s, "発表開始時刻　○○:○○", { x: 0.8, y: 3.75, w: 9, h: 0.45, fontSize: 18, bold: true, color: K.ink });
-  T(s, "○○_TK240397_氏名（ふりがな）", { x: 0.8, y: 4.25, w: 9, h: 0.45, fontSize: 18, bold: true, color: K.ink });
+  // 氏名などの個人情報はスクリプトに書かず、実行時に環境変数で渡す（例：ORDER=59 PRESENTER="氏名（ふりがな）" START_TIME=15:00）
+  T(s, "発表開始時刻　" + (process.env.START_TIME || "○○:○○"), { x: 0.8, y: 3.75, w: 9, h: 0.45, fontSize: 18, bold: true, color: K.ink });
+  T(s, `${process.env.ORDER || "○○"}_TK240397_${process.env.PRESENTER || "氏名（ふりがな）"}`, { x: 0.8, y: 4.25, w: 9, h: 0.45, fontSize: 18, bold: true, color: K.ink });
   T(s, "※発表順番_学籍番号_氏名（ふりがな）　／　2026年12月11日　人工知能応用（個人研究）", { x: 0.8, y: 4.8, w: 11, h: 0.35, fontSize: 12, color: K.sub });
   s.addNotes(NOTES.cover);
 
